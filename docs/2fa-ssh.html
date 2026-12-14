@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double authentification TOTP sur SSH · Documentation · Evan Le Manchec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap"><a href="../">← Portfolio</a><a href="./">Toute la documentation</a></div></header>
+<main class="wrap">
+<section class="hero"><p class="kicker">Réalisation en formation · 2e année</p><h1>Double authentification TOTP sur SSH</h1><p class="lead">Protéger l’accès SSH à un serveur avec un deuxième facteur : un code à usage unique qui change toutes les 30 secondes.</p><div class="meta"><span class="chip c">Novembre 2026</span></div></section>
+<h2>Environnement</h2><ul><li>Conteneur Docker <code>ssh-mfa-groupe1</code>, service SSH sur le port <code>2201</code></li><li>Compte de test <code>etudiant</code></li><li>Application FreeOTP sur smartphone</li></ul><h2>Principe</h2><p>À la connexion, SSH demande le mot de passe <b>et</b> un code TOTP généré par le téléphone. Le module PAM vérifie le code : un mot de passe volé ne suffit plus pour entrer.</p><h2>Étapes</h2><ol><li>Installer le module PAM TOTP dans le conteneur</li><li>Générer le secret du compte et l’enregistrer dans FreeOTP (QR code)</li><li>Activer le module dans la configuration PAM de SSH</li><li>Autoriser l’authentification par question-réponse dans la configuration de SSH et redémarrer le service</li></ol><h2>Tests</h2><table><tr><th>Test</th><th>Résultat attendu</th></tr><tr><td>Mot de passe et bon code</td><td>Connexion acceptée</td></tr><tr><td>Bon mot de passe, mauvais code</td><td>Connexion refusée</td></tr><tr><td>Code expiré</td><td>Connexion refusée</td></tr></table>
+<h2>Compétences du bloc 1</h2><div class="comp"><span>Gérer le patrimoine informatique (habilitations)</span><span>Mettre à disposition un service informatique</span></div>
+</main>
+<footer><div class="wrap">Evan Le Manchec · BTS SIO option SISR · Aftec Rennes · Épreuve E5</div></footer>
+</body></html>

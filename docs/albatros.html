@@ -54,7 +54,7 @@ restic restore latest --tag glpi --target /
 docker compose -f "$STACK/docker-compose.yml" start
 until curl -fsS -o /dev/null http://127.0.0.1:8080/; do sleep 2; done
 echo "GLPI de nouveau en ligne. RTO mesuré : $(( $(date +%s) - T0 )) s"</code></pre>
-<div class="todo"><b>À compléter</b>Ajoute le RTO mesuré, les captures (GPMC, GLPI, tableau de bord Zabbix, Grafana) et les fiches des 3 incidents.</div>
+
 <h2>Écarts par rapport à l’énoncé</h2>
 <ul><li>Réglages du proxy posés en valeurs de registre, avec bouclage de GPO.</li>
 <li>Agent Zabbix ouvert aussi au réseau Docker (172.16.0.0/12), sinon le serveur en conteneur est refusé.</li>
